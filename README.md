@@ -22,6 +22,21 @@ It replaces the stock notebook. It works in the browser on phones and laptops, a
 
 No GST billing and no credit (udhaar) tracking, as asked.
 
+## Try the demo in your browser
+
+**<https://vedantkasat.github.io/stock-book/>**
+
+This is a demo version that runs entirely in your browser: nothing is installed and there is no server.
+When you set it up, it adds example products, a few sales and a staff login (`staff` / `staff123`) so you can try everything.
+
+- Data is saved **only in that browser on that device**. A phone and a laptop each have their own separate demo, so they don't share stock.
+- **Reset demo** (top of the screen) deletes the demo data and starts again.
+- Spreadsheet downloads and backups are only in the real app.
+- Use it to try the app, **not for real stock**. Clearing the browser's data deletes it.
+
+It is rebuilt and published automatically every time `main` changes (`.github/workflows/pages.yml`), after the tests pass.
+To turn it on the first time, the repository must be **public** (or on a paid GitHub plan); then go to **Settings → Pages** and choose **Source: GitHub Actions**.
+
 ## How to run it
 
 It needs **Node.js 22.13 or newer** (free from <https://nodejs.org>, choose "LTS"). Nothing else needs installing.
@@ -96,19 +111,23 @@ To restore: stop the app, replace `data/stock.db` with the backup file (rename i
 - Security: scrypt password hashing; HttpOnly SameSite=Strict session cookies; JSON-only writes (blocks cross-site form posts); login rate limit; strict Content-Security-Policy; all text shown with `textContent`; CSV exports guarded against spreadsheet formulas.
 
 ```
-src/db.js        schema
+src/db.js        opens the database file (server)
 src/store.js     products, prices, entries, reports (business rules)
-src/auth.js      users, passwords, sessions
+src/auth.js      users, passwords, sessions (crypto-node.js: password hashing)
 src/server.js    HTTP API + static files
 src/backup.js    daily backups
+src/routes.js    the API routes (shared by the server and the demo)
+src/schema.js    tables (shared by the server and the demo)
 public/          the web app (index.html, app.js, style.css, money.js)
+demo/            browser-only demo: sql.js database, browser crypto, sample data
+scripts/         build-demo.js (builds the GitHub Pages demo)
 test/            API, money and backup tests; test/e2e/ browser test
 ```
 
 Tests:
 
 ```
-npm test            # 37 API / unit tests
+npm test            # API / unit tests
 ```
 
 The browser test (an admin on a laptop and staff on a phone) needs Playwright and its Chromium browser, which are only used for testing. Install them once, then run the test:
@@ -120,3 +139,13 @@ npm run test:e2e
 ```
 
 `--no-save` keeps `package.json` unchanged, so the test tools don't show up as changed files.
+
+The browser demo (GitHub Pages) has its own tests and build:
+
+```
+npm i --no-save sql.js@1.17.0     # the in-browser database, once
+npm run build:demo                # builds the demo into _site/
+npm run test:demo                 # browser test of the demo (also needs Playwright, above)
+```
+
+With sql.js installed, `npm test` also checks the demo's database code (39 tests).

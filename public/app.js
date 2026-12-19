@@ -106,6 +106,17 @@
     historyFilter: { type: '', from: '', to: '', product_id: '', party: '' },
   };
   const isAdmin = () => state.me && state.me.role === 'admin';
+  // Set by demo-backend.js in the browser-only demo (GitHub Pages).
+  const IS_DEMO = window.STOCK_DEMO === true;
+
+  function demoBanner() {
+    if (!IS_DEMO) return null;
+    return h('div', { class: 'demo-banner', role: 'note', 'data-testid': 'demo-banner' },
+      h('span', { text: 'Demo version: data is saved only in this browser, on this device.' }),
+      h('button', { class: 'btn small', type: 'button', text: 'Reset demo', onclick: () => {
+        if (window.confirm('Delete all demo data in this browser and start again?')) window.StockDemo.reset();
+      } }));
+  }
 
   const TYPE_INFO = {
     sale_wholesale: { label: 'Wholesale sale', short: 'Wholesale', verb: 'Sell wholesale', party: 'Customer', priceLabel: 'Wholesale price / box', sign: -1 },
@@ -177,6 +188,7 @@
     append(app, [h('div', { class: 'shell' },
       h('header', { class: 'topbar' }, back, title,
         h('span', { class: 'who' }, state.me.display_name, isAdmin() ? ' · admin' : '')),
+      demoBanner(),
       h('nav', { class: 'nav', 'aria-label': 'Main' }, navItems.map(([key, ico, label, cls]) =>
         h('a', { href: '#/' + key, class: [key === activeKey ? 'active' : '', cls || ''].join(' ').trim() || null, 'aria-current': key === activeKey ? 'page' : null },
           h('span', { class: 'ico', 'aria-hidden': 'true', text: ico }), h('span', { text: label })))),
@@ -238,10 +250,18 @@
     error, submit);
 
     clear(app).appendChild(h('div', { class: 'auth-wrap' }, h('div', { class: 'card auth-card' },
-      h('img', { src: '/icon.svg', alt: '', class: 'logo' }),
+      h('img', { src: 'icon.svg', alt: '', class: 'logo' }),
       h('h1', { text: needsSetup ? 'Set up Stock Book' : 'Stock Book' }),
       h('p', { class: 'muted', text: needsSetup ? 'Stock and price tracker' : 'Log in to continue' }),
-      form)));
+      IS_DEMO ? h('div', { class: 'banner warn', 'data-testid': 'demo-note' },
+        h('strong', { text: 'Demo version. ' }),
+        needsSetup
+          ? 'Make up any name and password; it all stays in this browser. Example products and a staff login are added for you.'
+          : `Data is saved only in this browser. Example staff login: ${window.StockDemo.staffLogin.username} / ${window.StockDemo.staffLogin.password}`) : null,
+      form,
+      IS_DEMO && !needsSetup ? h('p', { class: 'small' }, h('button', { class: 'btn small', type: 'button', text: 'Reset demo', onclick: () => {
+        if (window.confirm('Delete all demo data in this browser and start again?')) window.StockDemo.reset();
+      } })) : null)));
     (needsSetup ? name : user).focus();
   }
 
@@ -1080,6 +1100,11 @@
 
     // Data
     main.appendChild(h('div', { class: 'section-title' }, h('h2', { text: 'Your data' })));
+    if (IS_DEMO) {
+      main.appendChild(h('div', { class: 'card' },
+        h('p', { class: 'small', text: 'Spreadsheet downloads and full backups work in the real app (on the shop computer). In this demo, data stays in this browser; use “Reset demo” at the top to start again.' })));
+      return;
+    }
     main.appendChild(h('div', { class: 'card' },
       h('p', { class: 'small', text: 'Download a spreadsheet (opens in Excel / Google Sheets), or a full backup of everything. Keep a backup somewhere safe every week (e-mail it to yourself or copy it to a pen drive).' }),
       h('div', { class: 'btn-row' },

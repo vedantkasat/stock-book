@@ -223,6 +223,12 @@ input[aria-invalid=true] { border-color: var(--danger); background: #fffafa; }
 #toast.show { opacity: 1; }
 #toast.error { background: var(--danger); }
 
+.demo-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  background: var(--warn-soft); color: var(--warn); font-size: .85rem; font-weight: 600;
+  padding: .4rem 1rem; border-bottom: 1px solid #f0d79a;
+}
+@media (min-width: 900px) { .demo-banner { padding-left: 1.5rem; } }
 .banner { padding: .75rem 1rem; border-radius: 10px; margin-bottom: 1rem; }
 .banner.error { background: var(--danger-soft); color: var(--danger); }
 .banner.warn { background: var(--warn-soft); color: var(--warn); }

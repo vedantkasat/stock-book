@@ -3,7 +3,7 @@
 // already-parsed input, validates it strictly and throws AppError with a
 // message that can be shown to the person using the app.
 
-const { transaction } = require('./db');
+const { transaction } = require('./schema');
 const { MAX_PAISE } = require('../public/money');
 
 class AppError extends Error {

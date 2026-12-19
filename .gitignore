@@ -4,3 +4,4 @@ data/
 *.db-wal
 *.db-shm
 package-lock.json
+_site/

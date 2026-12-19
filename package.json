@@ -11,6 +11,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test --disable-warning=ExperimentalWarning test/*.test.js",
-    "test:e2e": "node --disable-warning=ExperimentalWarning test/e2e/run.js"
+    "test:e2e": "node --disable-warning=ExperimentalWarning test/e2e/run.js",
+    "build:demo": "node scripts/build-demo.js _site",
+    "test:demo": "node --disable-warning=ExperimentalWarning test/e2e/demo.js"
   }
 }
