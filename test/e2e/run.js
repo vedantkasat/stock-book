@@ -1,7 +1,8 @@
 'use strict';
 // End-to-end test in a real browser (Playwright + Chromium): an admin on a
 // laptop and a staff member on a phone use the app together.
-//   npm run test:e2e            (needs Playwright installed: npm i -D playwright)
+//   npm i --no-save playwright && npx playwright install chromium   (once)
+//   npm run test:e2e
 //   SCREENSHOTS=dir npm run test:e2e   also saves screenshots to dir
 
 const test = require('node:test');

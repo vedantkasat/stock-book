@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Start the stock tracker.
+// Start Stock Book.
 //   PORT     port to listen on (default 3000)
 //   DB_FILE  where the data is kept (default ./data/stock.db)
 //   BACKUP_DIR where daily backups go (default: backups/ next to the data file)
@@ -26,7 +26,7 @@ const backupDir = process.env.BACKUP_DIR || path.join(path.dirname(dbFile), 'bac
 scheduleBackups(db, backupDir, { keep: Number(process.env.BACKUP_KEEP || 30) });
 
 server.listen(port, '0.0.0.0', () => {
-  console.log(`Stock tracker is running.`);
+  console.log('Stock Book is running.');
   console.log(`  On this computer:  http://localhost:${port}`);
   for (const nets of Object.values(os.networkInterfaces())) {
     for (const n of nets || []) {

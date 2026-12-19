@@ -29,18 +29,27 @@ It needs **Node.js 22.13 or newer** (free from <https://nodejs.org>, choose "LTS
 ### Option A: on the shop computer, phones on the shop Wi-Fi (simplest, free)
 
 1. Install Node.js on the computer that stays in the shop.
-2. Copy this `stock-tracker` folder onto it.
-3. **Windows:** double-click `start-windows.bat`. **Mac/Linux:** open a terminal in the folder and run `npm start`.
-4. The window shows the addresses to use:
+2. Download this repository onto it (on GitHub: **Code → Download ZIP**, then unzip it). The folder is called `stock-book`.
+3. Start the app:
+   - **Windows:** double-click `start-windows.bat` inside the `stock-book` folder.
+   - **Mac:** open the **Terminal** app, type `cd ` (with a space), drag the `stock-book` folder into the Terminal window, press Enter, then type `npm start` and press Enter.
+4. **Windows only:** the first time, Windows asks about the firewall. Tick **Private networks** and click **Allow**. If you choose the wrong option, phones cannot connect.
+5. The window shows the addresses to use, for example:
    ```
-   On this computer:  http://localhost:3000
-   On phones (same Wi-Fi): http://192.168.1.20:3000
+   Stock Book is running.
+     On this computer:  http://localhost:3000
+     On phones (same Wi-Fi): http://192.168.1.20:3000
    ```
-5. Open the address in a browser. The first time, it asks you to **create the admin account**.
-6. On each phone, open the "On phones" address in Chrome or Safari, then use **Add to Home screen** so it opens like an app.
+   Always use the addresses **your** window shows; the numbers may differ from this example.
+6. On the computer, open the "On this computer" address in a browser. The first time, it asks you to **create the admin account**.
+7. On each phone (connected to the shop Wi-Fi), open the "On phones" address in Chrome or Safari, then use **Add to Home screen** so it opens like an app.
 
-Keep the window open while the shop is working. If Windows asks about the firewall, allow access on **private networks**.
-In this setup phones work only on the shop Wi-Fi, and only while that computer is on.
+Keep the window open while the shop is working. Phones work only on the shop Wi-Fi, and only while that computer is on.
+
+**If the phones stop connecting** (for example after the Wi-Fi router restarts): look at the window on the computer again. The "On phones" address may have changed; open the new one on each phone and add it to the Home screen again.
+To stop this happening, ask whoever set up your router to give the shop computer a fixed address.
+
+**If the window says `'node' is not recognized`:** Node.js is not installed. Install it from <https://nodejs.org> (choose "LTS"), then double-click `start-windows.bat` again.
 
 ### Option B: on a cloud server (works from anywhere, small monthly cost)
 
@@ -100,5 +109,14 @@ Tests:
 
 ```
 npm test            # 37 API / unit tests
-npm run test:e2e    # browser test: admin on a laptop + staff on a phone (needs Playwright: npm i -D playwright)
 ```
+
+The browser test (an admin on a laptop and staff on a phone) needs Playwright and its Chromium browser, which are only used for testing. Install them once, then run the test:
+
+```
+npm i --no-save playwright
+npx playwright install chromium
+npm run test:e2e
+```
+
+`--no-save` keeps `package.json` unchanged, so the test tools don't show up as changed files.
