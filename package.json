@@ -1,0 +1,16 @@
+{
+  "name": "stock-tracker",
+  "version": "1.0.0",
+  "description": "Stock and price tracker for a cigarette, tobacco and confectionery wholesale business",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --disable-warning=ExperimentalWarning test/*.test.js",
+    "test:e2e": "node --disable-warning=ExperimentalWarning test/e2e/run.js"
+  }
+}
